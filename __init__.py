@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Radio FRO for ovos-skill-radio: the free radio of Linz in Austria, with its programmes, about a week ahead.
+"""Radio FRO for ovos-media-provider-radio: the free radio of Linz in Austria, with its programmes, about a week ahead.
 
 Radio FRO expressly welcomes the use of its site's own texts, with the source, the author and a link. So who makes a programme
 is said with it. Off until the user has read the terms (`terms`).
@@ -25,7 +25,7 @@ import time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from ovos_skill_radio.provider import Programme, RadioProvider, Station, fetch
+from ovos_media_provider_radio.provider import Programme, RadioProvider, Station, fetch
 
 GUIDE = "https://www.fro.at/programm/?date={day}"
 STREAM = "https://stream.fro.at/fro192.mp3"        # as on fro.at/livestream

@@ -1,7 +1,10 @@
 # <img src='https://raw.githubusercontent.com/emkay-voice/ovos-radio-provider-fro/main/icon.png' card_color='#880E4F' width='50' height='50' style='vertical-align:bottom'/> Radio FRO
 
-The free radio of Linz in Austria for [ovos-skill-radio](https://github.com/emkay-voice/ovos-skill-radio): music, culture and politics made by the
+The free radio of Linz in Austria for
+[ovos-media-provider-radio](https://github.com/emkay-voice/ovos-media-provider-radio): music, culture and politics made by the
 town's own people in many languages, with the programmes about a week ahead. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
+
+To ask what is on, install [ovos-skill-radio](https://github.com/emkay-voice/ovos-skill-radio) too: the station plays without it.
 
 This is an alpha. It is not made or approved by Radio FRO.
 
@@ -30,7 +33,7 @@ The sound comes straight from the station's own address. Whether all this is rig
 
 ## Without the control panel
 
-This provider is turned on in the radio skill's settings, `~/.config/mycroft/skills/ovos-skill-radio.emkay-voice/settings.json`,
+This provider is turned on in the radio's settings, `~/.config/mycroft/media_providers/radio.json`,
 by its name `fro` in `accepted`. It has no other settings.
 
 First read [what Radio FRO says](https://www.fro.at/impressum) and [You turn it on yourself](#you-turn-it-on-yourself) above.
@@ -42,7 +45,7 @@ Turning it on means you have read and accept them:
 }
 ```
 
-OpenVoiceOS makes the file the first time the skill runs: add your line inside its `{ }` and keep the rest. If there already is
+Make the file if it isn't there. If it is, add your line inside its `{ }` and keep the rest. If there already is
 an `accepted`, add the name to its list. Restart OpenVoiceOS afterwards. Take the name out of the list to turn it off again.
 
 ## In a browser
