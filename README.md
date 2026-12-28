@@ -28,6 +28,23 @@ The provider is off until you have read that and turned it on. It
 
 The sound comes straight from the station's own address. Whether all this is right for you is yours to judge. This is not legal advice.
 
+## Without the control panel
+
+This provider is turned on in the radio skill's settings, `~/.config/mycroft/skills/ovos-skill-radio.emkay-voice/settings.json`,
+by its name `fro` in `accepted`. It has no other settings.
+
+First read [what Radio FRO says](https://www.fro.at/impressum) and [You turn it on yourself](#you-turn-it-on-yourself) above.
+Turning it on means you have read and accept them:
+
+```json
+{
+  "accepted": ["fro"]
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your line inside its `{ }` and keep the rest. If there already is
+an `accepted`, add the name to its list. Restart OpenVoiceOS afterwards. Take the name out of the list to turn it off again.
+
 ## In a browser
 
 The programmes can't be read by other web pages. In Emkay in a browser the stations can be played, and the programmes are borrowed from the
