@@ -1,0 +1,20 @@
+{
+ "skill_id": "ovos-radio-provider-fro.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-radio-provider-fro",
+ "package_name": "ovos-radio-provider-fro",
+ "pip_spec": "ovos-radio-provider-fro",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Radio FRO",
+ "description": "De vrije radio van Linz in Oostenrijk, met de programma’s.",
+ "examples": [
+  "speel Radio FRO af",
+  "wat is er op Radio FRO"
+ ],
+ "tags": [
+  "emkay",
+  "radio",
+  "radio guide"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-radio-provider-fro/main/icon.png"
+}
