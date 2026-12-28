@@ -12,10 +12,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Radio FRO for ovos-media-provider-radio: the free radio of Linz in Austria, with its programmes, about a week ahead.
+"""Radio FRO for ovos-media-provider-radio: the free radio of Linz in Austria, with its programmes, about a week
+ahead, and recordings.
 
 Radio FRO expressly welcomes the use of its site's own texts, with the source, the author and a link. So who makes a programme
-is said with it. Off until the user has read the terms (`terms`).
+is said with it. The recordings are on cba.media, the free radios' own archive, that has a podcast feed for each series and
+invites podcast apps to use them. Off until the user has read the terms (`terms`).
 """
 import datetime
 import html
@@ -23,13 +25,19 @@ import json
 import re
 import time
 from pathlib import Path
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
+from ovos_broadcast_guide import sure
 from ovos_media_provider_radio.provider import Programme, RadioProvider, Station, fetch
 
 GUIDE = "https://www.fro.at/programm/?date={day}"
 STREAM = "https://stream.fro.at/fro192.mp3"        # as on fro.at/livestream
 ZONE = ZoneInfo("Europe/Vienna")
+#: the archive: its series, which station each is from, and a series' feed
+SERIES = "https://cba.media/wp-json/wp/v2/series?per_page=50&search={words}"
+CBA_STATION = 262315
+FEED = "https://cba.media/podcast/{slug}/feed"
 #: says who is asking
 AGENT = {"User-Agent": "ovos-radio-provider-fro (+https://github.com/emkay-voice/ovos-radio-provider-fro)"}
 #: the skill keeps this many letters about a programme
@@ -77,6 +85,21 @@ def read_day(page, day):
     return sorted(out, key=lambda p: p.start)
 
 
+def read_feed(text):
+    """The recordings in one of the archive's feeds, the newest first."""
+    found = []
+    for item in re.findall(r"<item>(.*?)</item>", text, re.S):
+        url, title = re.search(r'<enclosure[^>]*url="([^"]+)"', item), re.search(r"<title>(.*?)</title>", item, re.S)
+        sent = re.search(r"<cba:broadcastDate>\w+, (\d+ \w+ \d+ [\d:]+)", item)
+        if url and title:
+            sent = datetime.datetime.strptime(sent[1], "%d %b %Y %H:%M:%S").replace(tzinfo=ZONE) if sent else None
+            title = plain(re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", title[1], flags=re.S))
+            maker = re.search(r"<dc:creator>(.*?)</dc:creator>", item, re.S)
+            found.append(Programme(int(sent.timestamp()) if sent else 0, title + (f" ({plain(maker[1])})" if maker else ""), url=html.unescape(url[1]),
+                                   day=sent.date() if sent else None))
+    return sorted(found, key=lambda p: -p.start)
+
+
 class FROProvider(RadioProvider):
     name, title = "fro", "Radio FRO"
     why = "Radio FRO welcomes the use of its site's own texts, with the source, the author and a link."
@@ -99,6 +122,12 @@ class FROProvider(RadioProvider):
 
     def stations(self, lang, country):
         return [Station("fro", "Radio FRO", "Radio FRO, Linz", STREAM, ["fro", "radio fro linz"], "https://www.fro.at")]
+
+    def recordings(self, words, lang, day=None):
+        series = [(sure(words, plain(s["title"]["rendered"])), s["modified"], s["slug"]) for s in json.loads(self.get(SERIES.format(words=quote(words))))
+                  if s.get("post_parent") == CBA_STATION]
+        alike, _, slug = max(series, default=(0, "", ""))
+        return read_feed(self.get(FEED.format(slug=slug))) if alike >= 0.7 else []
 
     def programmes(self, start, end, stations):
         return {"fro": [p for day in days(start, end)

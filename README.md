@@ -2,7 +2,7 @@
 
 The free radio of Linz in Austria for
 [ovos-media-provider-radio](https://github.com/emkay-voice/ovos-media-provider-radio): music, culture and politics made by the
-town's own people in many languages, with the programmes about a week ahead. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
+town's own people in many languages, with the programmes about a week ahead, and recordings. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
 
 To ask what is on, install [ovos-skill-radio](https://github.com/emkay-voice/ovos-skill-radio) too: the station plays without it.
 
@@ -13,6 +13,7 @@ This is an alpha. It is not made or approved by Radio FRO.
 - "Was läuft auf Radio FRO?"
 - "What is on Radio FRO?", "when is Radio Polonia on the radio?"
 - "Play Radio FRO"
+- "Spiel die letzte Folge von FROzine", "spiel FROzine vom 22. Dezember"
 
 ## How to use it
 
@@ -23,9 +24,12 @@ Install it, and turn it on in the control panel under *Library → Radio → Pro
 [Radio FRO](https://www.fro.at/impressum) expressly welcomes the use of its site's own texts, with the source, the author and a link. So who makes a
 programme is shown with it, and Radio FRO as its sender. Texts that clearly come from someone else aren't covered.
 
+The recordings are on [cba.media](https://cba.media), the free radios' own archive, with a podcast feed for each series. Its
+[terms](https://cba.media/?p=727254) are for personal use, and each recording has its maker's own licence there.
+
 The provider is off until you have read that and turned it on. It
 
-- reads one page a day,
+- reads one page a day, and the archive when you ask for a programme that has been,
 - keeps the programmes on your device, for your own use,
 - passes nothing on, and puts nothing on the net again.
 

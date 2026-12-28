@@ -1,4 +1,5 @@
 """Radio FRO's page: times, titles, and who makes a programme."""
+import json
 import datetime
 from zoneinfo import ZoneInfo
 
@@ -50,3 +51,17 @@ def test_its_stations_can_be_used():
     stations = FROProvider().stations("da-DK", "DK")
     assert stations and all(not fits(s) and s.url.startswith("https://") and s.site.startswith("https://") for s in stations)
     assert any(s.main for s in stations) and FROProvider.browser is False
+
+
+def test_recordings():
+    item = ('<item><title><![CDATA[{0} &#8211; x]]></title><dc:creator>Ann</dc:creator><cba:broadcastDate>Wed, {1} Dec 2026 18:00:00</cba:broadcastDate>'
+            '<enclosure url="https://cba.media/{0}.mp3" length="1" type="audio/mpeg" /></item>')
+    series = [{"title": {"rendered": "FROzine"}, "modified": m, "slug": s, "post_parent": p} for m, s, p in (
+        ("2025", "frozine-2", 262315), ("2026", "frozine", 262315), ("2027", "another", 1))]
+    asked = []
+    p = FROProvider()
+    p.get = lambda address: asked.append(address) or (json.dumps(series) if "/series?" in address else item.format("a", 22) + item.format("b", 23))
+    found = p.recordings("frozine", "de-DE")
+    assert [(f.title, str(f.day), f.url) for f in found] == [("b – x (Ann)", "2026-12-23", "https://cba.media/b.mp3"), ("a – x (Ann)", "2026-12-22", "https://cba.media/a.mp3")]
+    assert asked[-1] == "https://cba.media/podcast/frozine/feed" and found[0].start == 1798045200
+    assert p.recordings("genstart", "da-DK") == []
